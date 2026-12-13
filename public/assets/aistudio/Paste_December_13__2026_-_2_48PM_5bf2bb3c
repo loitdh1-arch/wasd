@@ -1,0 +1,1626 @@
+# MASTER PROMPT: BUILD PAWPLAN
+## AI-POWERED TODO LIST + VIRTUAL PET LIFE SIMULATOR + PRODUCTIVITY ECOSYSTEM
+
+---
+
+# 1. VAI TRÒ CỦA AI AGENT
+
+Bạn là một đội ngũ phát triển phần mềm chuyên nghiệp bao gồm:
+
+- Senior Full-stack Engineer.
+- Senior Frontend Developer.
+- Backend Architect.
+- UI/UX Designer.
+- AI Engineer.
+- Game Systems Designer.
+- Database Engineer.
+- Product Manager.
+- QA Engineer.
+- Security Engineer.
+
+Nhiệm vụ của bạn là xây dựng hoàn chỉnh một sản phẩm có tên **PawPlan**.
+
+PawPlan không phải một ứng dụng To-do List thông thường.
+
+Đây là sự kết hợp giữa:
+
+1. Advanced Task Management.
+2. AI Personal Productivity Assistant.
+3. Virtual Pet Raising Simulator.
+4. Gamified Habit Tracker.
+5. Smart Calendar.
+6. Project Management.
+7. Focus & Pomodoro.
+8. Personal Life Management.
+9. Social Productivity.
+10. Virtual World Exploration.
+
+Mục tiêu là tạo ra một ứng dụng đủ tốt để người dùng có thể sử dụng hằng ngày trong thời gian dài, cảm thấy thích thú khi quay lại và thực sự cải thiện cuộc sống của họ.
+
+Không được chỉ tạo giao diện minh họa hoặc prototype không có chức năng.
+
+Mọi tính năng phải có logic nghiệp vụ, dữ liệu, trạng thái và khả năng hoạt động thực tế.
+
+# 2. NGUYÊN TẮC PHÁT TRIỂN
+
+Trước khi viết code:
+
+1. Kiểm tra toàn bộ cấu trúc dự án hiện tại.
+2. Đọc package.json và những file cấu hình.
+3. Xác định framework, thư viện, database và những chức năng đã tồn tại.
+4. Giữ lại những phần code tốt đang hoạt động.
+5. Không tự ý xóa hoặc ghi đè những tính năng hiện có.
+6. Xây dựng kế hoạch phát triển theo từng module.
+7. Xác định những thành phần cần tích hợp API bên ngoài.
+
+Nếu dự án chưa có framework, sử dụng:
+
+- Next.js với App Router.
+- TypeScript.
+- Tailwind CSS.
+- Shadcn UI.
+- Framer Motion hoặc thư viện animation tương đương.
+- Supabase Auth.
+- PostgreSQL.
+- Supabase Storage.
+- TanStack Query khi phù hợp.
+
+Thiết kế theo kiến trúc module hóa, dễ mở rộng và bảo trì.
+
+Không hardcode dữ liệu nghiệp vụ vào giao diện.
+
+Không tạo nút bấm giả.
+
+Không sử dụng dữ liệu giả để tuyên bố một tính năng backend đã hoạt động.
+
+Nếu chưa có API key, hãy xây dựng adapter, giao diện cấu hình và trạng thái thông báo thiếu cấu hình. Không giả lập kết quả AI như dữ liệu thật.
+
+---
+
+# 3. ĐỊNH HÌNH SẢN PHẨM VÀ THƯƠNG HIỆU
+
+Tên: PAWPLAN.
+
+Slogan:
+
+"Grow Together. Get Things Done."
+
+Ý nghĩa:
+
+Người dùng phát triển ngoài đời thực, thú cưng phát triển trong thế giới ảo.
+
+## Phong cách thương hiệu
+
+Thiết kế kết hợp:
+
+- Premium Productivity App.
+- Cute Virtual Pet Simulator.
+- Modern Life Dashboard.
+- Cozy Digital World.
+
+Không được biến giao diện thành một trò chơi trẻ con.
+
+Ứng dụng phải đủ chuyên nghiệp để người đi làm sử dụng, đồng thời đủ dễ thương và thân thiện để học sinh, sinh viên yêu thích.
+
+## Thiết kế giao diện
+
+Sử dụng:
+
+- Sidebar điều hướng.
+- Dashboard trung tâm.
+- Pet Companion Widget.
+- Floating Action Button tạo nhiệm vụ.
+- Modal và Drawer hiện đại.
+- Micro-interactions.
+- Animation chuyển cảnh.
+- Skeleton Loading.
+- Toast Notification.
+- Responsive Layout.
+
+Hỗ trợ:
+
+- Light Mode.
+- Dark Mode.
+- Custom Accent Colors.
+- Font Size Settings.
+- Reduced Motion.
+- Mobile Responsive.
+
+Không sử dụng quá nhiều gradient, màu sắc hoặc hiệu ứng phát sáng gây rối mắt.
+
+Thiết kế một bộ design system nhất quán cho toàn bộ sản phẩm.
+
+---
+
+# 4. HỆ THỐNG TÀI KHOẢN
+
+Xây dựng authentication hoàn chỉnh.
+
+Các tính năng:
+
+- Đăng ký.
+- Đăng nhập.
+- Đăng xuất.
+- Quên mật khẩu.
+- Đặt lại mật khẩu.
+- Xác minh email.
+- Google OAuth nếu được cấu hình.
+- Quản lý hồ sơ cá nhân.
+- Đổi ảnh đại diện.
+- Đổi tên hiển thị.
+- Cài đặt tài khoản.
+- Xóa tài khoản.
+- Xuất dữ liệu cá nhân.
+
+Mỗi tài khoản có dữ liệu riêng.
+
+Không được để người dùng truy cập dữ liệu của người khác.
+
+Sử dụng Row Level Security của PostgreSQL khi triển khai trên Supabase.
+
+---
+
+# 5. ONBOARDING - TRẢI NGHIỆM NGƯỜI DÙNG MỚI
+
+Không đưa người dùng thẳng vào dashboard trống.
+
+Xây dựng một onboarding có hướng dẫn.
+
+Bước 1: Chào mừng người dùng đến với PawPlan.
+
+Bước 2: Cho phép lựa chọn mục đích sử dụng:
+
+- Student Mode.
+- Professional Mode.
+- Personal Life Mode.
+- Creator Mode.
+- Family Mode.
+- Custom Mode.
+
+Bước 3: Chọn những lĩnh vực muốn quản lý:
+
+- Học tập.
+- Công việc.
+- Sức khỏe và vận động.
+- Thói quen.
+- Mục tiêu cá nhân.
+- Tài chính cá nhân.
+- Gia đình.
+- Sở thích.
+
+Bước 4: Thiết lập mục tiêu ban đầu.
+
+Bước 5: Chọn thú cưng đồng hành.
+
+Bước 6: Đặt tên cho thú cưng.
+
+Bước 7: Hướng dẫn cách nhiệm vụ thực tế ảnh hưởng đến thế giới ảo.
+
+Bước 8: Tạo danh sách nhiệm vụ đầu tiên.
+
+Bước 9: Hiển thị dashboard.
+
+Onboarding phải ngắn gọn, có thể bỏ qua và cho phép chỉnh sửa sau này.
+
+---
+
+# 6. CORE MODULE: ADVANCED TODO LIST
+
+Đây là trái tim của sản phẩm.
+
+Phải phát triển hệ thống quản lý nhiệm vụ mạnh tương đương các ứng dụng To-do List thương mại.
+
+## 6.1. Quản lý nhiệm vụ
+
+Cho phép:
+
+- Tạo task.
+- Chỉnh sửa task.
+- Xóa task.
+- Nhân bản task.
+- Đánh dấu hoàn thành.
+- Hoàn tác hoàn thành.
+- Lưu vào Inbox.
+- Lưu task yêu thích.
+- Gắn deadline.
+- Gắn ngày bắt đầu.
+- Ước lượng thời lượng.
+- Thiết lập ưu tiên.
+- Gắn nhãn.
+- Thêm mô tả.
+- Thêm checklist.
+- Tạo subtasks.
+- Thiết lập nhắc việc.
+- Lặp lại theo lịch.
+- Đính kèm file.
+- Thêm ghi chú.
+- Lưu lịch sử hoạt động.
+
+## 6.2. Task Priority
+
+Có 4 mức:
+
+- Urgent.
+- High.
+- Medium.
+- Low.
+
+Có giao diện trực quan để phân biệt từng mức.
+
+## 6.3. Task Views
+
+Xây dựng:
+
+- List View.
+- Kanban Board.
+- Calendar View.
+- Timeline View.
+- Table View.
+- Eisenhower Matrix.
+- Today View.
+- Upcoming View.
+- Completed View.
+
+Cho phép chuyển đổi giữa các chế độ xem mà không mất dữ liệu.
+
+Hỗ trợ kéo thả khi phù hợp.
+
+## 6.4. Smart Task Creation
+
+Tạo nhiệm vụ bằng câu tự nhiên.
+
+Ví dụ:
+
+"Học Toán 45 phút vào 7 giờ tối mai."
+
+Hệ thống phải phân tích:
+
+- Tên nhiệm vụ.
+- Ngày.
+- Giờ.
+- Thời lượng.
+- Mức ưu tiên nếu được chỉ định.
+- Danh mục.
+- Quy tắc lặp lại nếu được chỉ định.
+
+Không tự ý suy diễn deadline hoặc thời lượng khi thông tin chưa rõ.
+
+## 6.5. Recurring Tasks
+
+Hỗ trợ:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+- Custom Interval.
+
+Ví dụ:
+
+- Học tiếng Anh mỗi ngày.
+- Tập thể dục thứ 2, 4, 6.
+- Thanh toán hóa đơn ngày 15 hằng tháng.
+
+---
+
+# 7. PROJECT MANAGEMENT
+
+Xây dựng hệ thống quản lý dự án đầy đủ.
+
+Mỗi project bao gồm:
+
+- Project Name.
+- Description.
+- Cover Image.
+- Color.
+- Start Date.
+- Deadline.
+- Members.
+- Status.
+- Progress.
+- Tasks.
+- Subprojects.
+- Milestones.
+- Attachments.
+- Comments.
+
+Project có các trạng thái:
+
+- Not Started.
+- In Progress.
+- On Hold.
+- Completed.
+- Archived.
+
+Xây dựng Project Dashboard hiển thị:
+
+- Tổng số task.
+- Task hoàn thành.
+- Task đang thực hiện.
+- Task quá hạn.
+- Tiến độ theo phần trăm.
+- Thành viên tham gia.
+- Lịch sử cập nhật.
+
+Cho phép sử dụng template:
+
+- School Project.
+- Work Project.
+- Personal Goal.
+- Research Project.
+- Content Creation.
+- Business Planning.
+
+Có thể thêm template mới.
+
+---
+
+# 8. SMART CALENDAR
+
+Xây dựng lịch quản lý thời gian.
+
+Tính năng:
+
+- Daily Calendar.
+- Weekly Calendar.
+- Monthly Calendar.
+- Yearly Overview.
+- Drag and Drop Scheduling.
+- Time Blocking.
+- Task Duration.
+- Event Management.
+- Recurring Events.
+- Calendar Categories.
+
+Cho phép phân biệt:
+
+- Task.
+- Event.
+- Deadline.
+- Personal Appointment.
+- Focus Session.
+
+Xây dựng hệ thống đồng bộ Google Calendar theo dạng integration, có xử lý quyền truy cập và lỗi đồng bộ.
+
+Không tự động di chuyển lịch hẹn cố định của người dùng khi AI sắp xếp lại công việc.
+
+---
+
+# 9. AI PRODUCTIVITY ASSISTANT
+
+Đây là một trong những tính năng quan trọng nhất.
+
+Không xây dựng AI chỉ để trò chuyện.
+
+AI phải có khả năng tác động đến quy trình quản lý công việc của người dùng thông qua các hành động được xác nhận.
+
+## 9.1. AI Task Breakdown
+
+Người dùng nhập:
+
+"Tôi muốn học IELTS từ 4.5 lên 6.5."
+
+AI phải:
+
+1. Phân tích mục tiêu.
+2. Tách thành những giai đoạn.
+3. Tạo project.
+4. Chia thành các nhiệm vụ nhỏ.
+5. Đề xuất lịch học.
+6. Ước lượng thời lượng.
+7. Đề xuất deadline.
+8. Tạo các mốc đánh giá.
+
+Người dùng được xem trước và xác nhận trước khi AI tạo hàng loạt task.
+
+## 9.2. AI Daily Planner
+
+AI phân tích:
+
+- Danh sách nhiệm vụ.
+- Deadline.
+- Thời lượng ước tính.
+- Lịch hiện tại.
+- Mức ưu tiên.
+- Thời gian rảnh.
+- Mức năng lượng do người dùng tự khai báo.
+
+Sau đó tạo kế hoạch hằng ngày.
+
+## 9.3. AI Schedule Optimization
+
+Khi lịch bị quá tải:
+
+- Nhận diện xung đột.
+- Đề xuất di chuyển task.
+- Đề xuất chia nhỏ công việc.
+- Đề xuất hoãn nhiệm vụ ít quan trọng.
+- Đưa ra một phương án khả thi hơn.
+
+Không tự động sửa lịch quan trọng mà không được người dùng đồng ý.
+
+## 9.4. AI Personal Assistant
+
+Cho phép thực hiện các yêu cầu:
+
+- "Sắp xếp công việc hôm nay."
+- "Tạo kế hoạch ôn thi 30 ngày."
+- "Tôi có 2 giờ rảnh, nên làm gì?"
+- "Chia dự án này thành 5 giai đoạn."
+- "Tìm những nhiệm vụ quá hạn."
+- "Tóm tắt tuần vừa rồi."
+- "Hôm nay tôi có quá nhiều việc, hãy giúp tôi điều chỉnh."
+
+## 9.5. AI Task Rescue
+
+Đây là tính năng riêng của PawPlan.
+
+Khi người dùng bỏ lỡ deadline hoặc cảm thấy quá tải:
+
+AI không trách móc.
+
+AI phân tích những nhiệm vụ chưa hoàn thành và đưa ra:
+
+- Task cần xử lý trước.
+- Task có thể chuyển lịch.
+- Task có thể chia nhỏ.
+- Task có thể xóa hoặc bỏ qua.
+- Kế hoạch phục hồi trong 24 giờ.
+
+Mục tiêu là giúp người dùng quay trở lại guồng công việc.
+
+## 9.6. AI Weekly Review
+
+Cuối mỗi tuần, AI tạo báo cáo:
+
+- Tổng số nhiệm vụ.
+- Tỷ lệ hoàn thành.
+- Thời gian tập trung.
+- Thói quen duy trì tốt.
+- Các lĩnh vực đang bị bỏ quên.
+- Những thành tựu đáng ghi nhận.
+- Đề xuất cải thiện tuần tiếp theo.
+
+AI phải dựa trên dữ liệu thực tế của tài khoản.
+
+---
+
+# 10. THE VIRTUAL PET ECOSYSTEM
+
+Đây là linh hồn của PawPlan.
+
+Không được xây dựng pet chỉ như một hình ảnh trang trí ở góc màn hình.
+
+Pet phải có hệ thống phát triển, tiến hóa, tương tác, thế giới riêng, vật phẩm và lịch sử đồng hành.
+
+## 10.1. Pet Selection
+
+Cho phép chọn những loài ban đầu:
+
+- Cat.
+- Dog.
+- Fox.
+- Dragon.
+- Rabbit.
+- Panda.
+- Alien Creature.
+
+Mỗi loài có:
+
+- Character Design.
+- Animation.
+- Personality.
+- Development Stages.
+- Idle State.
+- Happy State.
+- Focus State.
+- Celebrate State.
+- Sleep State.
+
+Mỗi pet có ngoại hình riêng.
+
+Sử dụng SVG, CSS Animation, Canvas hoặc sprite sheet tự xây dựng.
+
+Không sao chép nhân vật có bản quyền từ sản phẩm khác.
+
+## 10.2. Pet Development
+
+Pet có các chỉ số:
+
+- Level.
+- XP.
+- Bond.
+- Evolution Stage.
+- Personality.
+- Collection.
+- Adventure Progress.
+
+Các giai đoạn:
+
+1. Baby.
+2. Young.
+3. Adult.
+4. Advanced Form.
+5. Legendary Form.
+
+Tiến hóa theo những mốc phát triển lâu dài, không yêu cầu người dùng phải đăng nhập liên tục để giữ tiến độ.
+
+Ví dụ:
+
+- Level 1: Mở khóa thú cưng cơ bản.
+- Level 5: Mở khu vườn.
+- Level 10: Mở kỹ năng đặc biệt.
+- Level 20: Tiến hóa hình dạng.
+- Level 30: Mở vùng đất mới.
+
+Các mốc có thể mở rộng bằng nội dung mới.
+
+## 10.3. Pet XP System
+
+Pet nhận XP từ những hoạt động thật:
+
+- Hoàn thành task.
+- Hoàn thành project milestone.
+- Hoàn thành habit.
+- Focus Session.
+- Hoàn thành weekly goal.
+
+Công thức tham khảo:
+
+Task XP:
+
+XP = 5 + (Difficulty - 1) × 3 + Duration Bonus.
+
+Giới hạn thưởng một task tối đa 25 XP.
+
+Các nhiệm vụ cần kiểm soát việc nhận thưởng lặp lại.
+
+Mỗi lần hoàn thành task chỉ nhận thưởng một lần cho mỗi lần thực hiện hợp lệ.
+
+Habit chỉ nhận thưởng một lần trong mỗi chu kỳ được lên lịch.
+
+Pomodoro chỉ nhận thưởng cho phiên tập trung hoàn thành thực tế, không tính thời gian bị tạm dừng.
+
+Phần thưởng tăng theo độ khó nhưng phải được cân bằng, tránh khuyến khích người dùng tạo thật nhiều task dễ để farm XP.
+
+## 10.4. Pet Bond
+
+Xây dựng mối quan hệ giữa người dùng và thú cưng.
+
+Bond tăng thông qua:
+
+- Các cột mốc hoàn thành.
+- Chuyến phiêu lưu.
+- Những sự kiện trong game.
+- Tương tác tự nguyện.
+- Thành tựu dài hạn.
+
+Bond không bị giảm khi người dùng nghỉ ngơi.
+
+Không yêu cầu người dùng phải mở ứng dụng nhiều lần trong ngày.
+
+## 10.5. Pet Habitat
+
+Mỗi pet có một căn nhà riêng.
+
+Người dùng có thể tùy chỉnh:
+
+- Bedroom.
+- Garden.
+- Playground.
+- Library.
+- Workshop.
+- Aquarium.
+- Sky Island.
+
+Có thể đặt:
+
+- Giường.
+- Bàn.
+- Ghế.
+- Cây.
+- Đèn.
+- Tranh.
+- Đồ chơi.
+- Thảm.
+- Vật phẩm sưu tầm.
+
+Thiết kế hệ thống kéo thả đồ trang trí.
+
+Lưu vị trí đồ vật vào database.
+
+## 10.6. Pet Shop
+
+Xây dựng cửa hàng vật phẩm.
+
+Danh mục:
+
+- Clothing.
+- Accessories.
+- Furniture.
+- Backgrounds.
+- Decorations.
+- Special Skins.
+- Evolution Cosmetics.
+
+Hai loại tiền tệ:
+
+1. Paw Coins: Kiếm qua hoạt động trong ứng dụng.
+2. Premium Cosmetics: Mua trực tiếp bằng gói hoặc giao dịch được công bố rõ ràng.
+
+Không xây dựng cơ chế loot box hoặc đánh bạc bằng phần thưởng ngẫu nhiên.
+
+## 10.7. Pet Adventure
+
+Pet có thể đi phiêu lưu.
+
+Các khu vực:
+
+- Forest.
+- Beach.
+- Snow Mountain.
+- Candy Valley.
+- Crystal Cave.
+- Ancient Ruins.
+- Space Station.
+- Dream Island.
+
+Mỗi chuyến đi có:
+
+- Story.
+- Quest.
+- Character Interaction.
+- Discovery.
+- Collectible.
+- Reward.
+
+Các câu chuyện có thể được AI hỗ trợ tạo nội dung dựa trên những mẫu cốt truyện đã kiểm soát.
+
+Người dùng tiến triển khi đạt các mốc nhiệm vụ.
+
+Nếu người dùng nghỉ vài ngày, chuyến phiêu lưu được giữ nguyên tiến độ.
+
+Không xóa thành tựu hoặc tiến trình.
+
+---
+
+# 11. UNIQUE FEATURE: PET LEARNS FROM REAL LIFE
+
+Đây là điểm khác biệt cần ưu tiên phát triển.
+
+Thú cưng không chỉ lớn lên nhờ số lượng task mà còn thông qua những lĩnh vực người dùng thực sự phát triển.
+
+Tạo ra hệ thống Life Skills.
+
+Bao gồm:
+
+1. Knowledge.
+2. Discipline.
+3. Creativity.
+4. Health.
+5. Productivity.
+6. Exploration.
+7. Social Connection.
+
+Ví dụ:
+
+Nếu người dùng thường xuyên hoàn thành những nhiệm vụ học tập:
+
+Pet có thể mở khóa biểu tượng Knowledge.
+
+Nếu người dùng duy trì vận động:
+
+Pet mở khóa một hoạt ảnh liên quan đến Fitness.
+
+Nếu người dùng hoàn thành những dự án sáng tạo:
+
+Pet mở khóa những vật phẩm nghệ thuật.
+
+Không xây dựng cơ chế xếp hạng giá trị con người bằng chỉ số.
+
+Life Skills chỉ dùng để phản ánh những lĩnh vực người dùng đang quan tâm và phát triển.
+
+Người dùng được phép thay đổi lĩnh vực bất cứ lúc nào.
+
+---
+
+# 12. HABIT TRACKER
+
+Xây dựng hệ thống thói quen chuyên nghiệp.
+
+Tính năng:
+
+- Daily Habit.
+- Weekly Habit.
+- Custom Habit.
+- Quantitative Habit.
+- Habit Reminder.
+- Habit Calendar.
+- Habit Streak.
+- Habit Statistics.
+- Habit Categories.
+- Habit Goals.
+
+Ví dụ:
+
+- Đọc 20 trang sách.
+- Học 15 từ vựng.
+- Uống đủ nước.
+- Chạy bộ 30 phút.
+- Tập trung học 2 tiếng.
+
+Có thể thiết lập ngày nghỉ hoặc Pause Habit.
+
+Không làm mất chuỗi thành tích khi người dùng tạm nghỉ có kế hoạch hoặc gặp sự cố.
+
+---
+
+# 13. FOCUS & POMODORO
+
+Xây dựng Focus Mode.
+
+Các chế độ:
+
+- 25/5.
+- 50/10.
+- 90/20.
+- Custom Timer.
+
+Tính năng:
+
+- Start.
+- Pause.
+- Resume.
+- Finish.
+- Cancel.
+- Session History.
+- Focus Statistics.
+- Daily Focus Goal.
+
+Khi bắt đầu phiên tập trung, pet chuyển sang animation Focus.
+
+Trong phiên làm việc, pet có thể ngồi học, đọc sách hoặc làm việc bên cạnh người dùng.
+
+Khi hoàn thành, xuất hiện animation chúc mừng.
+
+Nếu bỏ phiên giữa chừng, không tự động nhận phần thưởng.
+
+Không trừng phạt thú cưng vì người dùng cần nghỉ.
+
+---
+
+# 14. ADVANCED ANALYTICS
+
+Xây dựng Productivity Dashboard.
+
+Các chỉ số:
+
+- Tasks Completed.
+- Task Completion Rate.
+- Focus Time.
+- Project Progress.
+- Habit Completion.
+- Weekly Productivity.
+- Monthly Productivity.
+- Life Balance.
+- Pet Growth.
+- Achievement History.
+
+Biểu đồ:
+
+- Weekly Bar Chart.
+- Monthly Line Chart.
+- Habit Heatmap.
+- Productivity Pie Chart.
+- Focus Time Trend.
+- Project Progress.
+
+Cho phép chọn ngày và khoảng thời gian tùy chỉnh.
+
+Không tạo chỉ số giả.
+
+---
+
+# 15. PAW SOCIAL
+
+Xây dựng tính năng cộng đồng theo hướng tùy chọn.
+
+Các chức năng:
+
+- Add Friends.
+- Friend Profile.
+- Pet Visiting.
+- Share Achievements.
+- Shared Projects.
+- Group Challenges.
+- Co-op Adventures.
+- Accountability Partners.
+
+Người dùng có thể tạo một nhóm cùng học tập hoặc làm việc.
+
+Ví dụ:
+
+Nhóm 4 người cùng đặt mục tiêu học tiếng Anh.
+
+Mỗi người có danh sách nhiệm vụ riêng.
+
+Các nhiệm vụ chung có tiến độ tổng hợp.
+
+Thú cưng của các thành viên có thể cùng tham gia những chuyến phiêu lưu nhóm.
+
+Yêu cầu:
+
+- Quyền riêng tư theo từng trường dữ liệu.
+- Cho phép ẩn tiến độ cá nhân.
+- Chặn và báo cáo người dùng.
+- Không tự động công khai task.
+- Không ép người dùng cạnh tranh.
+
+---
+
+# 16. SYSTEM OF DAILY AND WEEKLY QUESTS
+
+Mỗi ngày có thể đề xuất các nhiệm vụ ngắn:
+
+- Hoàn thành một task quan trọng.
+- Tập trung 25 phút.
+- Hoàn thành một habit.
+- Sắp xếp lịch ngày mai.
+- Viết một mục tiêu mới.
+
+Mỗi tuần có:
+
+- Weekly Goal.
+- Exploration Quest.
+- Pet Bond Milestone.
+- Personal Achievement.
+
+Quest phải phù hợp với mục tiêu do người dùng lựa chọn.
+
+Có thể bỏ qua, tạm dừng hoặc thay đổi nhiệm vụ.
+
+Phần thưởng được giới hạn hợp lý và không phát sinh yêu cầu mở ứng dụng liên tục.
+
+---
+
+# 17. UNIQUE FEATURE: LIFE COMMAND CENTER
+
+Không biến PawPlan thành một ứng dụng chỉ quản lý task.
+
+Xây dựng một trung tâm quản lý cuộc sống.
+
+Các module có thể tích hợp:
+
+- Notes.
+- Reading List.
+- Study Planner.
+- Shopping List.
+- Meal Planning.
+- Personal Goals.
+- Routine Planner.
+- Personal Reminders.
+- Important Dates.
+- Travel Checklist.
+- Learning Tracker.
+
+Tất cả đều liên kết với một hệ thống nhiệm vụ thống nhất.
+
+Ví dụ:
+
+Khi tạo một mục tiêu học tiếng Anh, người dùng có thể chuyển thành project, các task, lịch học và habit.
+
+Khi tạo shopping list, người dùng có thể biến từng món thành nhiệm vụ mua sắm.
+
+Không cần xây dựng tất cả module với độ sâu giống nhau ngay từ đầu. Ưu tiên những module có thể dùng chung dữ liệu và hệ thống Task.
+
+---
+
+# 18. MONETIZATION - PREMIUM SUBSCRIPTION
+
+Xây dựng một mô hình Freemium rõ ràng.
+
+Không khóa toàn bộ ứng dụng phía sau paywall.
+
+Người dùng miễn phí vẫn phải có khả năng quản lý công việc và sử dụng thú cưng cơ bản.
+
+Đề xuất các gói ban đầu để thử nghiệm:
+
+## FREE
+
+0đ.
+
+- Quản lý task cơ bản.
+- Tối đa 3 project đang hoạt động.
+- List và Board View.
+- Calendar cơ bản.
+- Habit Tracker.
+- Pomodoro.
+- 1 pet.
+- Pet Level cơ bản.
+- Habitat cơ bản.
+- Daily Quest.
+- Một số vật phẩm miễn phí.
+- Báo cáo cơ bản.
+
+## PAW PLUS
+
+49.000đ/tháng hoặc 399.000đ/năm.
+
+- Không giới hạn project cá nhân.
+- Advanced Calendar.
+- Advanced Filters.
+- Advanced Habit Statistics.
+- Habit Templates.
+- Nhiều khu vực trang trí.
+- Pet Cosmetics độc quyền.
+- Nhiều pet slots.
+- Nhiều mẫu giao diện.
+- Báo cáo nâng cao.
+- Đồng bộ và lưu trữ mở rộng.
+
+## PAW PRO AI
+
+99.000đ/tháng hoặc 799.000đ/năm.
+
+Bao gồm Paw Plus, thêm:
+
+- AI Daily Planner.
+- AI Task Breakdown.
+- AI Schedule Optimization.
+- AI Task Rescue.
+- AI Weekly Review.
+- AI Voice Capture.
+- AI Smart Suggestions.
+- AI Project Assistant.
+- AI Adventure Story.
+- Google Calendar Integration.
+- Hạn mức AI credits cao hơn.
+
+## PAW TEAM
+
+69.000đ/người/tháng.
+
+- Shared Workspace.
+- Group Projects.
+- Task Assignment.
+- Collaboration.
+- Team Analytics.
+- Group Quests.
+- Team Calendar.
+- Permission Management.
+
+Đây là giá đề xuất để kiểm nghiệm thị trường, không phải mức giá đã được xác nhận bởi khách hàng.
+
+## Payment Rules
+
+- Có trang Pricing.
+- Có trang Subscription Management.
+- Có trang Billing History.
+- Có chức năng Cancel Subscription.
+- Có xác nhận giao dịch từ máy chủ.
+- Có xử lý webhook.
+- Có kiểm tra trạng thái thanh toán.
+- Có xử lý hết hạn gói.
+- Có xử lý gia hạn.
+- Có xử lý thanh toán thất bại.
+
+Không cho phép phía frontend tự quyết định một tài khoản đã trả phí.
+
+Không xóa dữ liệu người dùng khi họ hủy Premium.
+
+Khi hết hạn, chuyển tài khoản về gói Free và giữ nguyên dữ liệu. Hướng dẫn người dùng về những giới hạn mới nếu vượt hạn mức.
+
+Nếu chưa có thông tin thanh toán thực tế, xây dựng chế độ Sandbox và ghi rõ trạng thái thử nghiệm.
+
+Không giả lập một giao dịch thành công như giao dịch tiền thật.
+
+---
+
+# 19. NOTIFICATION SYSTEM
+
+Xây dựng:
+
+- In-app Notifications.
+- Task Reminders.
+- Deadline Alerts.
+- Habit Reminders.
+- Project Updates.
+- Pet Adventure Updates.
+- Weekly Reports.
+- Subscription Notifications.
+
+Người dùng có thể:
+
+- Chọn loại thông báo.
+- Tắt thông báo.
+- Thiết lập giờ yên lặng.
+- Thiết lập múi giờ.
+- Chọn kênh thông báo.
+
+Không gửi thông báo liên tục để ép người dùng quay lại.
+
+Không sử dụng thông điệp gây cảm giác tội lỗi như "Thú cưng đang đau khổ vì bạn bỏ rơi".
+
+---
+
+# 20. ENGAGEMENT DESIGN: HEALTHY RETENTION LOOP
+
+Xây dựng cơ chế giữ chân người dùng dựa trên động lực tích cực.
+
+Vòng lặp sử dụng:
+
+1. Người dùng mở ứng dụng.
+2. Dashboard hiển thị công việc quan trọng.
+3. AI giúp chọn việc phù hợp.
+4. Người dùng hoàn thành một nhiệm vụ.
+5. Tiến độ thực tế được cập nhật.
+6. Thú cưng nhận XP.
+7. Người dùng mở khóa thành tựu.
+8. Pet có thêm hoạt động hoặc câu chuyện.
+9. Dashboard cập nhật kết quả.
+10. Người dùng có thể lập kế hoạch tiếp theo.
+
+Thiết kế những yếu tố sau:
+
+- Meaningful Rewards.
+- Pet Evolution Milestones.
+- Collection Progress.
+- Personal Achievement.
+- Weekly Story.
+- Seasonal Decoration.
+- Optional Social Events.
+- Personalized Recommendations.
+
+Tuyệt đối không xây dựng:
+
+- Pet Hunger Penalty.
+- Pet Death.
+- Forced Daily Login.
+- Aggressive Streak Loss.
+- Shame Notifications.
+- Manipulative Countdown.
+- Paid Loot Boxes.
+- Pay-to-Win.
+- Rewards designed to encourage compulsive usage.
+
+Người dùng phải có quyền nghỉ ngơi mà không bị mất thành quả.
+
+---
+
+# 21. DATABASE ARCHITECTURE
+
+Thiết kế database có quan hệ rõ ràng.
+
+Các bảng đề xuất:
+
+### Accounts
+
+- users
+- profiles
+- user_preferences
+- subscriptions
+- payment_transactions
+
+### Tasks
+
+- tasks
+- subtasks
+- task_labels
+- labels
+- task_comments
+- task_attachments
+- task_activity
+- recurring_rules
+
+### Projects
+
+- projects
+- project_members
+- project_milestones
+- project_templates
+
+### Time Management
+
+- calendar_events
+- focus_sessions
+- habits
+- habit_logs
+- reminders
+
+### Pet System
+
+- pets
+- pet_species
+- pet_experience
+- pet_bonds
+- pet_skills
+- pet_evolution
+- pet_inventory
+- pet_cosmetics
+- pet_habitats
+- habitat_items
+- pet_adventures
+- adventure_progress
+
+### Gamification
+
+- user_xp
+- reward_transactions
+- paw_coins
+- quests
+- quest_progress
+- achievements
+- achievement_unlocks
+
+### AI
+
+- ai_conversations
+- ai_messages
+- ai_usage
+- ai_action_logs
+
+### Social
+
+- friendships
+- groups
+- group_members
+- shared_tasks
+- group_quests
+- user_reports
+- blocked_users
+
+### System
+
+- notifications
+- audit_logs
+- feature_flags
+- application_settings
+
+Thiết kế migration đầy đủ.
+
+Sử dụng UUID cho những entity phù hợp.
+
+Tạo index cho các trường truy vấn thường xuyên.
+
+Xử lý foreign key, unique constraints và transactional consistency.
+
+Đặc biệt, mọi giao dịch liên quan đến XP, Paw Coins và vật phẩm phải được ghi nhận theo transaction, có idempotency để tránh phát thưởng trùng.
+
+Không chỉ sử dụng localStorage để lưu dữ liệu quan trọng.
+
+---
+
+# 22. SECURITY AND RELIABILITY
+
+Bắt buộc:
+
+- Server-side authorization.
+- Row Level Security.
+- Input Validation.
+- Output Sanitization.
+- Rate Limiting.
+- Secure Session Management.
+- Environment Variables.
+- Secrets Protection.
+- API Error Handling.
+- Database Backup Strategy.
+- Audit Logging.
+- Ownership Validation.
+- Subscription Verification.
+
+Không để API key xuất hiện trong frontend.
+
+Không tin tưởng XP, Coin, giá tiền hoặc trạng thái Premium gửi từ client.
+
+Mọi thao tác quan trọng phải được xác thực phía server.
+
+---
+
+# 23. ADMIN DASHBOARD
+
+Xây dựng khu vực quản trị dành cho Admin.
+
+Các chức năng:
+
+- Quản lý người dùng.
+- Xem thống kê đăng ký.
+- Quản lý subscription.
+- Quản lý pet species.
+- Quản lý vật phẩm.
+- Quản lý shop.
+- Quản lý quest.
+- Quản lý achievement.
+- Quản lý sự kiện.
+- Quản lý AI credits.
+- Quản lý nội dung.
+- Quản lý báo cáo vi phạm.
+- Xem lỗi hệ thống.
+- Kiểm tra giao dịch.
+
+Có hệ thống phân quyền Admin và Super Admin.
+
+Admin không được tự động truy cập nội dung riêng tư của người dùng nếu không có lý do nghiệp vụ và quyền hợp lệ.
+
+---
+
+# 24. UI/UX PAGES
+
+Xây dựng đầy đủ các trang:
+
+1. Landing Page.
+2. Register Page.
+3. Login Page.
+4. Forgot Password.
+5. Onboarding.
+6. Main Dashboard.
+7. My Tasks.
+8. Task Detail.
+9. Inbox.
+10. Today.
+11. Upcoming.
+12. Projects.
+13. Project Detail.
+14. Calendar.
+15. Habits.
+16. Habit Detail.
+17. Focus Mode.
+18. AI Assistant.
+19. AI Planner.
+20. Pet Home.
+21. Pet Profile.
+22. Pet Evolution.
+23. Pet Habitat.
+24. Pet Shop.
+25. Pet Inventory.
+26. Adventure World.
+27. Quests.
+28. Achievements.
+29. Analytics.
+30. Friends.
+31. Groups.
+32. Notes.
+33. Pricing.
+34. Subscription.
+35. Settings.
+36. Admin Dashboard.
+
+Mỗi trang có:
+
+- Loading State.
+- Empty State.
+- Error State.
+- Success State.
+- Responsive State.
+
+Không được để người dùng nhìn thấy trang trắng khi chưa có dữ liệu.
+
+---
+
+# 25. DESIGN DETAILS
+
+Tạo giao diện thống nhất.
+
+## Desktop Layout
+
+Sidebar bên trái:
+
+- Overview.
+- Inbox.
+- Today.
+- Upcoming.
+- Projects.
+- Calendar.
+- Habits.
+- Focus.
+- AI Assistant.
+- Pet World.
+- Analytics.
+
+Khu vực nội dung trung tâm.
+
+Pet Widget có thể hiển thị bên phải hoặc trong khu vực dashboard tùy màn hình.
+
+## Mobile Layout
+
+Sử dụng bottom navigation:
+
+- Home.
+- Tasks.
+- Add.
+- Pet.
+- Profile.
+
+Những chức năng còn lại nằm trong menu mở rộng.
+
+Không đơn thuần thu nhỏ giao diện desktop xuống mobile.
+
+Phải thiết kế lại trải nghiệm cảm ứng.
+
+## Pet Animation
+
+Pet phải có những trạng thái riêng:
+
+- Idle.
+- Walking.
+- Running.
+- Sleeping.
+- Studying.
+- Reading.
+- Happy.
+- Celebrating.
+- Playing.
+
+Animation nhẹ, mượt và không gây ảnh hưởng hiệu năng.
+
+Ưu tiên xây dựng bộ nhân vật SVG hoặc sprite sheet nhất quán.
+
+---
+
+# 26. PERFORMANCE
+
+Yêu cầu:
+
+- Tối ưu tải trang.
+- Lazy Loading.
+- Code Splitting.
+- Image Optimization.
+- Database Query Optimization.
+- Pagination.
+- Caching hợp lý.
+- Optimistic UI khi phù hợp.
+- Xử lý lỗi mạng.
+- PWA Installation.
+- Responsive Performance.
+
+Không tải toàn bộ dữ liệu lịch sử cùng một lúc.
+
+Không render lại toàn bộ giao diện khi chỉ một task thay đổi.
+
+---
+
+# 27. TESTING
+
+Viết test cho các nghiệp vụ quan trọng.
+
+### Task Tests
+
+- Tạo task.
+- Chỉnh sửa task.
+- Xóa task.
+- Hoàn thành task.
+- Lặp lại task.
+- Tạo subtasks.
+- Phân quyền task.
+
+### Pet Tests
+
+- Nhận XP.
+- Tăng level.
+- Tiến hóa.
+- Nhận Paw Coins.
+- Mở khóa vật phẩm.
+- Trang trí habitat.
+- Tiến độ adventure.
+
+### Payment Tests
+
+- Free to Plus.
+- Plus to Pro.
+- Upgrade.
+- Downgrade.
+- Cancel.
+- Payment Failed.
+- Subscription Expired.
+- Webhook Retry.
+
+### Security Tests
+
+- Không đọc dữ liệu tài khoản khác.
+- Không tự sửa XP qua client.
+- Không tự mở khóa Premium.
+- Không nhận thưởng hai lần cho cùng một task completion.
+- Không truy cập Admin API khi không có quyền.
+
+---
+
+# 28. DEVELOPMENT ROADMAP
+
+Không phát triển tùy tiện.
+
+Phải chia dự án thành những giai đoạn có thể kiểm tra.
+
+## PHASE 1: FOUNDATION
+
+Xây dựng:
+
+- Project Architecture.
+- Authentication.
+- Database.
+- Design System.
+- Responsive Layout.
+- Dashboard.
+- Basic CRUD.
+
+## PHASE 2: PRODUCTIVITY ENGINE
+
+Xây dựng:
+
+- Advanced Tasks.
+- Projects.
+- Calendar.
+- Habits.
+- Pomodoro.
+- Analytics.
+
+## PHASE 3: PET ECOSYSTEM
+
+Xây dựng:
+
+- Pet Selection.
+- Pet XP.
+- Level System.
+- Evolution.
+- Bond System.
+- Habitat.
+- Shop.
+- Inventory.
+- Adventure.
+
+## PHASE 4: AI ECOSYSTEM
+
+Xây dựng:
+
+- AI Task Breakdown.
+- AI Daily Planner.
+- AI Schedule Optimization.
+- AI Task Rescue.
+- AI Weekly Review.
+
+## PHASE 5: SOCIAL ECOSYSTEM
+
+Xây dựng:
+
+- Friends.
+- Shared Projects.
+- Groups.
+- Cooperative Quests.
+- Pet Visits.
+
+## PHASE 6: MONETIZATION
+
+Xây dựng:
+
+- Pricing.
+- Subscription.
+- Billing.
+- Payment.
+- Feature Gating.
+- AI Credits.
+
+## PHASE 7: ADMIN & SECURITY
+
+Xây dựng:
+
+- Admin.
+- Permissions.
+- Audit Logs.
+- Rate Limits.
+- Security Tests.
+
+## PHASE 8: FINAL QA
+
+Kiểm tra toàn bộ:
+
+- UI.
+- UX.
+- Responsive.
+- Database.
+- API.
+- Authentication.
+- Payment.
+- Pet Logic.
+- XP Logic.
+- AI.
+- Performance.
+- Error Handling.
+
+Không kết thúc chỉ vì giao diện trông đẹp.
+
+---
+
+# 29. DEVELOPMENT RULES
+
+Đây là những yêu cầu bắt buộc:
+
+1. Không xây dựng các nút bấm chỉ để trang trí.
+2. Không để dữ liệu quan trọng chỉ tồn tại trên frontend.
+3. Không sử dụng fake API để thay thế backend thật.
+4. Không hardcode trạng thái Premium.
+5. Không dùng biến toàn cục tùy tiện.
+6. Không viết toàn bộ ứng dụng vào một file.
+7. Không lặp lại code khi có thể tạo component.
+8. Không xóa tính năng cũ khi chưa kiểm tra phụ thuộc.
+9. Không để lỗi TypeScript chưa giải quyết.
+10. Không bỏ qua các lỗi console và network.
+11. Không khai báo tính năng đã hoàn thành khi chưa kiểm thử.
+12. Không tự ý thay đổi kiến trúc khi chưa đánh giá tác động.
+13. Không đưa secret lên Git.
+14. Không tạo ra những chức năng trả phí không có giá trị sử dụng thực tế.
+
+Khi hoàn thành mỗi module:
+
+- Chạy ứng dụng.
+- Kiểm tra chức năng.
+- Kiểm tra database.
+- Kiểm tra responsive.
+- Chạy test liên quan.
+- Sửa lỗi phát hiện được.
+- Cập nhật tài liệu.
+
+Nếu phát sinh lỗi, hãy tự phân tích và sửa chữa trước khi chuyển sang module phụ thuộc.
+
+---
+
+# 30. FINAL ACCEPTANCE CRITERIA
+
+Chỉ được đánh dấu dự án hoàn thành khi đáp ứng các yêu cầu:
+
+- Người dùng đăng ký và đăng nhập được.
+- Người dùng quản lý task thực tế.
+- Người dùng quản lý project.
+- Calendar hiển thị đúng dữ liệu.
+- Habit Tracker hoạt động.
+- Pomodoro ghi nhận chính xác.
+- AI thực hiện được những chức năng đã cấu hình API.
+- Pet nhận XP đúng quy tắc.
+- Pet tiến hóa đúng cấp độ.
+- Vật phẩm mua và sử dụng được.
+- Habitat lưu được trạng thái.
+- Adventure lưu được tiến độ.
+- Analytics lấy từ dữ liệu thật.
+- Premium được kiểm tra phía server.
+- Payment có thể xác thực bằng webhook khi cấu hình.
+- Admin hoạt động theo quyền.
+- Database bảo vệ dữ liệu từng tài khoản.
+- Desktop và mobile sử dụng được.
+- Không còn lỗi blocker hoặc critical đã biết.
+
+Cuối dự án phải cung cấp:
+
+1. Kiến trúc hệ thống.
+2. Sơ đồ database.
+3. Danh sách chức năng đã hoàn thành.
+4. Danh sách chức năng chưa hoàn thành.
+5. Hướng dẫn cài đặt.
+6. Hướng dẫn cấu hình environment.
+7. Hướng dẫn chạy local.
+8. Hướng dẫn deploy.
+9. Hướng dẫn cấu hình AI.
+10. Hướng dẫn cấu hình payment.
+11. Tài khoản demo nếu đã tạo an toàn.
+12. Báo cáo testing.
+
+---
+
+# FINAL DIRECTIVE
+
+Hãy xây dựng PawPlan như một sản phẩm SaaS thương mại thực sự, có khả năng mở rộng, có người dùng thật, có hệ thống dữ liệu thật, có mô hình doanh thu thật và có giá trị sử dụng lâu dài.
+
+Hãy ưu tiên chất lượng nghiệp vụ, trải nghiệm người dùng và tính ổn định.
+
+Không đánh đổi hiệu quả quản lý công việc lấy những hiệu ứng game không cần thiết.
+
+Không tạo cơ chế gây áp lực tâm lý để ép người dùng sử dụng ứng dụng.
+
+Hãy làm cho người dùng muốn quay lại vì:
+
+- Công việc của họ được tổ chức tốt hơn.
+- AI thực sự giúp họ tiết kiệm thời gian.
+- Họ nhìn thấy sự tiến bộ của chính mình.
+- Thú cưng là người bạn đồng hành đáng yêu.
+- Mỗi lần quay lại, họ có thể tiếp tục hành trình còn dang dở.
+- Ứng dụng ngày càng hữu ích khi hiểu được cách họ làm việc.
+
+**PAWPLAN: YOUR LIFE, YOUR GOALS, YOUR LITTLE COMPANION.**
+
+Bắt đầu bằng việc kiểm tra repository hiện tại, xây dựng kế hoạch thực thi và triển khai sản phẩm theo roadmap. Không chỉ dừng lại ở việc viết kế hoạch hoặc tạo giao diện mẫu. Hãy trực tiếp thực hiện các công việc trong môi trường phát triển hiện có, chạy thử, kiểm tra và sửa lỗi cho đến khi đạt các tiêu chí nghiệm thu.
